@@ -1,0 +1,6 @@
+[2025-10-28 15:54:57] [Info] ===== NX Logging Started =====
+[2025-10-28 15:54:57] [Debug] User: arunk, NX Version: v12
+[2025-10-28 15:54:57] [Info] Tool initialized with input directory: C:\Users\arunk\source\repos\ManufacturningPractice\Input
+[2025-10-28 15:54:57] [Info] Output directory set to: C:\Users\arunk\source\repos\ManufacturningPractice\Output
+[2025-10-28 15:54:57] [Info] Operation: CAVITY_MILL
+[2025-10-28 15:54:57] [Info] Calculated Depth of Cut for operation CAVITY_MILL: 3.0000 units

@@ -59,6 +59,7 @@
     <Compile Include="CalculateDOC.cs" />
     <Compile Include="DepthAnalyser.cs" />
     <Compile Include="DOCWithDirection.cs" />
+    <Compile Include="FacesIdentification.cs" />
     <Compile Include="FileManager.cs" />
     <Compile Include="InputProperties.cs" />
     <Compile Include="Names.cs" />

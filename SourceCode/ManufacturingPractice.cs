@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using NXOpen.CAM;
 using NXOpenSetUPCSharp;
 using System.IO;
+using NXOpen.Features;
 
 namespace ManufacturingPractice
 {
@@ -44,10 +45,12 @@ namespace ManufacturingPractice
                 {
                     string clsFilePath = System.IO.Path.Combine(ToolVariables.OutputDirectory,op.Name+".cls");
                     NXLogger.Instance.Log("Operation: " + op.Name);
-                    CalculateDOC.GenerateCLS(new NXOpen.CAM.CAMObject[] { op }, workPart, clsFilePath);
+                    FacesIdentification.GenerateCLS(new NXOpen.CAM.CAMObject[] { op }, workPart, clsFilePath);
 
-                    double doc = CalculateDOC.ParseCLS(clsFilePath);
-                    NXLogger.Instance.Log($"Calculated Depth of Cut for operation {op.Name}: {doc:F4} units");
+                    List<Body> bodies = FacesIdentification.GetBodiesFromAssembly();
+                    List<double[]> gotoPoints = FacesIdentification.ParseCLS(clsFilePath, out List<double> toolDir);
+                    FacesIdentification.CalculateDoc(gotoPoints, toolDir, bodies[0], bodies[1]);
+                    NXLogger.Instance.Log($"Calculated Depth of Cut for operation {op.Name}:  units");
                 }
             }
             catch (Exception ex)
